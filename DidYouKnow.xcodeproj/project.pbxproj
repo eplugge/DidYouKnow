@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 63;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -14,21 +14,39 @@
 		321E2E085D416AA683EEE964 /* FactStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC4A4075071B007A0950E649 /* FactStore.swift */; };
 		3367C0057EF9DA797576C69E /* DidYouKnowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01DAB95B29130346976C4D71 /* DidYouKnowApp.swift */; };
 		502E8D7033332354B06CA94B /* BackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CA3AD1ADC923DF5E60C668 /* BackgroundView.swift */; };
+		792C18B4F00D7AAC4910E75F /* AppConnect.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 62C491AEAD45EBDE80701315 /* AppConnect.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8E40714963749B2796333FC3 /* Fact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1F3E0E6373F9E0440468A2 /* Fact.swift */; };
 		969FFF476982ABF373E63B2D /* Bundle+Decode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048A88DD959D66396203E0D9 /* Bundle+Decode.swift */; };
 		B53C6B358F29D04CE536E483 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D87C282E53CE6A424DA76C3E /* Assets.xcassets */; };
 		C32306289494403E6C5E87A6 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19EEA60BD50C70FF2F490486 /* Persistence.swift */; };
+		E5817CFEEBFFBC4AE34BD153 /* AppConnect.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 62C491AEAD45EBDE80701315 /* AppConnect.xcframework */; };
 		F28667F214F04A9E07215D61 /* PreferenceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A950A73BF26BD692DA9BB650 /* PreferenceModel.swift */; };
 		F3636CD847F1767739772168 /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FEC40B5E08CFDFE299EC7A2 /* FeedView.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C817C5292D0C5926FC99C8C7 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				792C18B4F00D7AAC4910E75F /* AppConnect.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		01DAB95B29130346976C4D71 /* DidYouKnowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DidYouKnowApp.swift; sourceTree = "<group>"; };
 		048A88DD959D66396203E0D9 /* Bundle+Decode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Decode.swift"; sourceTree = "<group>"; };
 		0FEC40B5E08CFDFE299EC7A2 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
 		19EEA60BD50C70FF2F490486 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
-		40D1111C503BFDFDF074B887 /* DidYouKnow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DidYouKnow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		36930319EA15D511C670CEFC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		40D1111C503BFDFDF074B887 /* DidYouKnow.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DidYouKnow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		532A4D90E166732ABAE4C16A /* FactCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FactCardView.swift; sourceTree = "<group>"; };
+		62C491AEAD45EBDE80701315 /* AppConnect.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = AppConnect.xcframework; path = vendor/AppConnectSDK/AppConnect.xcframework; sourceTree = "<group>"; };
 		687DC44A9A52CCE1C8B2F99D /* CategoryStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryStyle.swift; sourceTree = "<group>"; };
 		7425748570129947BEF92C9E /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
 		8A1F3E0E6373F9E0440468A2 /* Fact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fact.swift; sourceTree = "<group>"; };
@@ -38,6 +56,17 @@
 		D87C282E53CE6A424DA76C3E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DC4A4075071B007A0950E649 /* FactStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FactStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		286F0F24AC1AA2F9AFE893B2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5817CFEEBFFBC4AE34BD153 /* AppConnect.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		04E124E3AAE7391369675CA9 /* Resources */ = {
@@ -79,6 +108,7 @@
 			isa = PBXGroup;
 			children = (
 				01DAB95B29130346976C4D71 /* DidYouKnowApp.swift */,
+				36930319EA15D511C670CEFC /* Info.plist */,
 				C53FB3DCA8B57BF375B0E712 /* Models */,
 				04E124E3AAE7391369675CA9 /* Resources */,
 				EBA9DA80807F76AB2F364DEA /* State */,
@@ -86,6 +116,14 @@
 				50A141198944A75BEDF25055 /* Views */,
 			);
 			path = DidYouKnow;
+			sourceTree = "<group>";
+		};
+		C2B0603E53EA2C00C124F2A2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				62C491AEAD45EBDE80701315 /* AppConnect.xcframework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		C53FB3DCA8B57BF375B0E712 /* Models */ = {
@@ -120,6 +158,7 @@
 			isa = PBXGroup;
 			children = (
 				9AA55C9DBE340A551ABD93A3 /* Sources */,
+				C2B0603E53EA2C00C124F2A2 /* Frameworks */,
 				8A4685F22D920C66AA47C26A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -133,6 +172,8 @@
 			buildPhases = (
 				E8BAE692AB9546F57BA9DBE8 /* Sources */,
 				161C8BDA5D979F73B27824BC /* Resources */,
+				286F0F24AC1AA2F9AFE893B2 /* Frameworks */,
+				C817C5292D0C5926FC99C8C7 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -153,6 +194,11 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					516AD12E5CA6EBF239522F9A = {
+						DevelopmentTeam = 75J677Q8TZ;
+					};
+				};
 			};
 			buildConfigurationList = 61CBC07CA938897A4B370422 /* Build configuration list for PBXProject "DidYouKnow" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -164,6 +210,7 @@
 			);
 			mainGroup = FEDD656E07B34CB6C8244E1F;
 			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -211,17 +258,17 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 75J677Q8TZ;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Did You Know";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				ENABLE_BITCODE = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"vendor/AppConnectSDK\"",
+				);
+				INFOPLIST_FILE = Sources/DidYouKnow/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = support.mobileiron.ios.dyk;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -233,17 +280,17 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 75J677Q8TZ;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Did You Know";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				ENABLE_BITCODE = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"vendor/AppConnectSDK\"",
+				);
+				INFOPLIST_FILE = Sources/DidYouKnow/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = support.mobileiron.ios.dyk;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -286,7 +333,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 75J677Q8TZ;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -352,7 +399,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 75J677Q8TZ;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
