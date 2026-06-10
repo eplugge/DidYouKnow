@@ -18,6 +18,7 @@
 		8E40714963749B2796333FC3 /* Fact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1F3E0E6373F9E0440468A2 /* Fact.swift */; };
 		969FFF476982ABF373E63B2D /* Bundle+Decode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048A88DD959D66396203E0D9 /* Bundle+Decode.swift */; };
 		B53C6B358F29D04CE536E483 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D87C282E53CE6A424DA76C3E /* Assets.xcassets */; };
+		B67FB7E12DEF068E1A07EB9C /* AppConfigModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 337B3C3D74E5B0AE62B78906 /* AppConfigModel.swift */; };
 		C32306289494403E6C5E87A6 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19EEA60BD50C70FF2F490486 /* Persistence.swift */; };
 		E5817CFEEBFFBC4AE34BD153 /* AppConnect.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 62C491AEAD45EBDE80701315 /* AppConnect.xcframework */; };
 		F28667F214F04A9E07215D61 /* PreferenceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A950A73BF26BD692DA9BB650 /* PreferenceModel.swift */; };
@@ -43,6 +44,7 @@
 		048A88DD959D66396203E0D9 /* Bundle+Decode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Decode.swift"; sourceTree = "<group>"; };
 		0FEC40B5E08CFDFE299EC7A2 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
 		19EEA60BD50C70FF2F490486 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		337B3C3D74E5B0AE62B78906 /* AppConfigModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfigModel.swift; sourceTree = "<group>"; };
 		36930319EA15D511C670CEFC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		40D1111C503BFDFDF074B887 /* DidYouKnow.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DidYouKnow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		532A4D90E166732ABAE4C16A /* FactCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FactCardView.swift; sourceTree = "<group>"; };
@@ -109,6 +111,7 @@
 			children = (
 				01DAB95B29130346976C4D71 /* DidYouKnowApp.swift */,
 				36930319EA15D511C670CEFC /* Info.plist */,
+				B5DB715A5E75EFC92DFF46AD /* AppConnect */,
 				C53FB3DCA8B57BF375B0E712 /* Models */,
 				04E124E3AAE7391369675CA9 /* Resources */,
 				EBA9DA80807F76AB2F364DEA /* State */,
@@ -116,6 +119,14 @@
 				50A141198944A75BEDF25055 /* Views */,
 			);
 			path = DidYouKnow;
+			sourceTree = "<group>";
+		};
+		B5DB715A5E75EFC92DFF46AD /* AppConnect */ = {
+			isa = PBXGroup;
+			children = (
+				337B3C3D74E5B0AE62B78906 /* AppConfigModel.swift */,
+			);
+			path = AppConnect;
 			sourceTree = "<group>";
 		};
 		C2B0603E53EA2C00C124F2A2 /* Frameworks */ = {
@@ -236,6 +247,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B67FB7E12DEF068E1A07EB9C /* AppConfigModel.swift in Sources */,
 				502E8D7033332354B06CA94B /* BackgroundView.swift in Sources */,
 				969FFF476982ABF373E63B2D /* Bundle+Decode.swift in Sources */,
 				21750D1721CA35B7D644B466 /* CategoryStyle.swift in Sources */,
