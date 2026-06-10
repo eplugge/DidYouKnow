@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Did You Know — design mockup</title>
+<style>
+  :root {
+    --phone-w: 393px;
+    --phone-h: 852px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body {
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: #e9eaee;
+    color: #111;
+  }
+  /* gallery layout */
+  .stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 56px 40px 72px;
+  }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .caption {
+    font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    color: #6b7280; font-weight: 600;
+  }
+
+  /* iPhone frame */
+  .phone {
+    position: relative;
+    width: var(--phone-w);
+    height: var(--phone-h);
+    border-radius: 56px;
+    background: #000;
+    padding: 5px;
+    box-shadow: 0 30px 70px -20px rgba(20,22,34,.45), 0 0 0 1px rgba(0,0,0,.06);
+    flex: none;
+  }
+  .screen {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 51px;
+    overflow: hidden;
+    background: #fff;
+  }
+  /* dynamic island */
+  .island {
+    position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+    width: 122px; height: 35px; background: #000; border-radius: 20px; z-index: 40;
+  }
+  /* status bar */
+  .statusbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 30px 0; font-size: 15px; font-weight: 600;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .statusbar .right { display: flex; gap: 7px; align-items: center; font-size: 13px; }
+
+  /* ===== the card / content ===== */
+  .card {
+    position: absolute; inset: 0;
+    background: var(--bg);
+    color: var(--ink);
+    display: flex; flex-direction: column;
+    transition: transform .18s ease, filter .18s ease;
+    will-change: transform;
+  }
+  /* accent glow */
+  .card::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: var(--glow);
+  }
+  .content {
+    position: relative; z-index: 10;
+    flex: 1; display: flex; flex-direction: column;
+    padding: 96px 40px 0;
+  }
+  .header {
+    display: flex; align-items: center; gap: 10px; justify-content: center;
+    margin-bottom: 6px;
+  }
+  .header .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .header .label {
+    font-size: 13px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .fact-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .fact {
+    font-family: "New York", Georgia, "Times New Roman", serif;
+    font-size: 30px; line-height: 1.34; font-weight: 500;
+    text-align: center; letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 320px;
+  }
+  /* bottom meta */
+  .footer {
+    position: relative; z-index: 10;
+    padding: 0 40px 54px; display: flex; flex-direction: column; gap: 18px; align-items: center;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 9px 16px; border-radius: 999px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-br);
+    font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .pill .sep { opacity: .45; }
+  .pill .sub { color: var(--ink-soft); }
+  .hint {
+    display: flex; gap: 18px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600;
+  }
+  .hint span { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* swipe badges */
+  .badge {
+    position: absolute; top: 92px; z-index: 25;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    opacity: 0; transition: opacity .15s ease; pointer-events: none;
+  }
+  .badge.like  { right: 26px; color: #fff; background: #16a34a;
+                 box-shadow: 0 10px 26px -8px rgba(22,163,74,.7); }
+  .badge.nope  { left: 26px; color: #fff; background: #475569;
+                 box-shadow: 0 10px 26px -8px rgba(71,85,105,.6); }
+
+  /* ---- like state ---- */
+  .screen[data-state="like"] .card { transform: translateX(46px) rotate(4deg); }
+  .screen[data-state="like"] .badge.like { opacity: 1; }
+  .screen[data-state="like"] .card::after {
+    content: ""; position: absolute; inset: 0; z-index: 5;
+    background: linear-gradient(to left, rgba(22,163,74,.20), transparent 45%);
+  }
+  /* ---- dislike state ---- */
+  .screen[data-state="nope"] .card { transform: translateX(-46px) rotate(-4deg); filter: saturate(.45); }
+  .screen[data-state="nope"] .badge.nope { opacity: 1; }
+  .screen[data-state="nope"] .card::after {
+    content: ""; position: absolute; inset: 0; z-index: 5;
+    background: linear-gradient(to right, rgba(71,85,105,.22), transparent 45%);
+  }
+  /* ---- next (vertical) hint state ---- */
+  .screen[data-state="next"] .card { transform: translateY(-40px); }
+  .screen[data-state="next"] .vbadge { opacity: 1; }
+  .vbadge {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 120px; z-index: 25;
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+    background: var(--pill-bg); border: 1px solid var(--pill-br);
+    color: var(--ink-soft); font-size: 12px; font-weight: 700; letter-spacing: .06em;
+    opacity: 0; transition: opacity .15s ease;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+
+<script>
+const ACCENTS = {
+  "Space":      "#6d5efc",
+  "Ocean":      "#0ea5a4",
+  "History":    "#b4791f",
+  "Biology":    "#1aa563",
+  "Human Body": "#e5446d",
+  "Technology": "#2f6bf5",
+  "Food":       "#ef6a2a",
+  "Animals":    "#5fa520",
+  "Geography":  "#0a93d6",
+  "Language":   "#8257e6",
+  "Psychology": "#d63c93",
+  "Physics":    "#0e9bb0",
+};
+
+// hex -> rgba
+function rgba(hex, a){ const n=parseInt(hex.slice(1),16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; }
+
+function themeVars(accent, dark){
+  if(dark){
+    return {
+      "--accent": accent,
+      "--bg": "#0c0d12",
+      "--ink": "#f4f4f7",
+      "--ink-soft": "#aeb0bd",
+      "--ink-faint": "#6b6e7e",
+      "--glow": `radial-gradient(120% 70% at 50% -8%, ${rgba(accent,.30)}, transparent 60%), radial-gradient(90% 60% at 50% 115%, ${rgba(accent,.10)}, transparent 60%)`,
+      "--pill-bg": rgba(accent,.12),
+      "--pill-br": rgba(accent,.30),
+    };
+  }
+  return {
+    "--accent": accent,
+    "--bg": "#fbfbfd",
+    "--ink": "#16181f",
+    "--ink-soft": "#5b5e6b",
+    "--ink-faint": "#9a9da9",
+    "--glow": `radial-gradient(120% 70% at 50% -6%, ${rgba(accent,.18)}, transparent 58%), radial-gradient(90% 55% at 50% 112%, ${rgba(accent,.08)}, transparent 60%)`,
+    "--pill-bg": rgba(accent,.08),
+    "--pill-br": rgba(accent,.22),
+  };
+}
+
+function phone({cat, sub, fact, dark=false, state="", time="9:41", caption}){
+  const accent = ACCENTS[cat];
+  const vars = themeVars(accent, dark);
+  const styleStr = Object.entries(vars).map(([k,v])=>`${k}:${v}`).join(";");
+  const inkBar = dark ? "#f4f4f7" : "#16181f";
+  return `
+  <div class="item">
+    <div class="phone">
+      <div class="screen" data-state="${state}" style="${styleStr}">
+        <div class="island"></div>
+        <div class="statusbar" style="--ink:${inkBar};color:${inkBar}">
+          <div>${time}</div>
+          <div class="right" style="fill:${inkBar}">
+            <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l-1.3 1.5A8 8 0 0 0 8.5 4.2 8 8 0 0 0 3 6.3L1.7 4.8A10 10 0 0 1 8.5 2.2Zm0 3.6c1.6 0 3.1.6 4.2 1.6l-1.4 1.5a4 4 0 0 0-5.6 0L4.3 7.4a6 6 0 0 1 4.2-1.6Zm0 3.5c.7 0 1.3.3 1.8.8L8.5 12 6.7 10.1c.5-.5 1.1-.8 1.8-.8Z"/></svg>
+            <svg width="26" height="13" viewBox="0 0 26 13"><rect x="0.5" y="0.5" width="21" height="12" rx="3.5" fill="none" stroke="${inkBar}" stroke-opacity="0.4"/><rect x="2" y="2" width="16" height="9" rx="2"/><rect x="23" y="4" width="2" height="5" rx="1" fill-opacity="0.5"/></svg>
+          </div>
+        </div>
+        <div class="badge like">More like this ♥</div>
+        <div class="badge nope">Less like this ✕</div>
+        <div class="vbadge">↑ Next fact</div>
+        <div class="card">
+          <div class="content">
+            <div class="header"><span class="dot"></span><span class="label">Did you know</span></div>
+            <div class="fact-wrap"><p class="fact">${fact}</p></div>
+          </div>
+          <div class="footer">
+            <div class="pill"><span>${cat}</span><span class="sep">·</span><span class="sub">${sub}</span></div>
+            <div class="hint">
+              <span>↑ next</span><span>↓ back</span><span>→ more</span><span>← less</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">${caption}</div>
+  </div>`;
+}
+
+const screens = [
+  phone({cat:"Space", sub:"Black Holes & Cosmology",
+    fact:"A teaspoon of neutron-star material would weigh about four billion tonnes on Earth.",
+    dark:false, caption:"Light · neutral"}),
+  phone({cat:"Ocean", sub:"Deep Sea",
+    fact:"More than 80% of the ocean has never been mapped, explored, or even seen by humans.",
+    dark:true, caption:"Dark · neutral"}),
+  phone({cat:"Space", sub:"Black Holes & Cosmology",
+    fact:"A teaspoon of neutron-star material would weigh about four billion tonnes on Earth.",
+    dark:false, state:"like", caption:"Swipe right · more like this"}),
+  phone({cat:"Ocean", sub:"Deep Sea",
+    fact:"More than 80% of the ocean has never been mapped, explored, or even seen by humans.",
+    dark:true, state:"nope", caption:"Swipe left · less like this"}),
+  phone({cat:"History", sub:"Ancient Civilizations",
+    fact:"Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+    dark:false, state:"next", caption:"Swipe up · next fact"}),
+];
+
+document.getElementById("stage").innerHTML = screens.join("");
+</script>
+</body>
+</html>
