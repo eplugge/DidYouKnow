@@ -13,6 +13,7 @@
 		21750D1721CA35B7D644B466 /* CategoryStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 687DC44A9A52CCE1C8B2F99D /* CategoryStyle.swift */; };
 		2DA59CEB1874D00D1EF0063F /* facts.json in Resources */ = {isa = PBXBuildFile; fileRef = A5D387DF1FE5E30D086E6AF2 /* facts.json */; };
 		321E2E085D416AA683EEE964 /* FactStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC4A4075071B007A0950E649 /* FactStore.swift */; };
+		40E181A07B4AEC58FF45FB33 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCD4739DCDA021957A2F27F0 /* RootView.swift */; };
 		502E8D7033332354B06CA94B /* BackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CA3AD1ADC923DF5E60C668 /* BackgroundView.swift */; };
 		531BA49BEE493D25111F43EC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CE805DB1E7BD94D2196D5C /* AppDelegate.swift */; };
 		792C18B4F00D7AAC4910E75F /* AppConnect.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 62C491AEAD45EBDE80701315 /* AppConnect.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -61,6 +62,7 @@
 		A5D387DF1FE5E30D086E6AF2 /* facts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = facts.json; sourceTree = "<group>"; };
 		A950A73BF26BD692DA9BB650 /* PreferenceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceModel.swift; sourceTree = "<group>"; };
 		B8CA3AD1ADC923DF5E60C668 /* BackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundView.swift; sourceTree = "<group>"; };
+		BCD4739DCDA021957A2F27F0 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		D87C282E53CE6A424DA76C3E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DC4A4075071B007A0950E649 /* FactStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FactStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -100,6 +102,7 @@
 				B8CA3AD1ADC923DF5E60C668 /* BackgroundView.swift */,
 				532A4D90E166732ABAE4C16A /* FactCardView.swift */,
 				0FEC40B5E08CFDFE299EC7A2 /* FeedView.swift */,
+				BCD4739DCDA021957A2F27F0 /* RootView.swift */,
 				A22C3E0EF85DBBDB52A4DF06 /* WelcomeView.swift */,
 			);
 			path = Views;
@@ -277,6 +280,7 @@
 				F3636CD847F1767739772168 /* FeedView.swift in Sources */,
 				C32306289494403E6C5E87A6 /* Persistence.swift in Sources */,
 				F28667F214F04A9E07215D61 /* PreferenceModel.swift in Sources */,
+				40E181A07B4AEC58FF45FB33 /* RootView.swift in Sources */,
 				FA9906C4310584B041E2BE89 /* WelcomeView.swift in Sources */,
 				8DCFD7DB633A405BA6B2F9F6 /* main.swift in Sources */,
 			);
