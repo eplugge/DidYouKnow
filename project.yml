@@ -10,7 +10,7 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: "75J677Q8TZ"
 
 targets:
   DidYouKnow:
@@ -23,6 +23,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: support.mobileiron.ios.dyk
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Did You Know
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.education"
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIUserInterfaceStyle: Automatic

@@ -14,3 +14,10 @@ DerivedData/
 # Distribution artifacts
 dist/
 *.ipa
+
+# AppConnect experimentation: large MI tool binaries + provisioning profiles (kept locally, not in git)
+mockup/resource/
+*.mobileprovision
+
+# Vendored SDKs (e.g. AppConnect iOS SDK) — download locally, don't commit
+vendor/
