@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		01350B674037CDA3AE35B56D /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7425748570129947BEF92C9E /* Color+Hex.swift */; };
+		086EAA2718DF1DA93F357D13 /* AppConnectManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91DBB9BD07D52AFC8951B330 /* AppConnectManager.swift */; };
 		15BA4AE5BDA88BE6229E4D1D /* FactCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 532A4D90E166732ABAE4C16A /* FactCardView.swift */; };
 		21750D1721CA35B7D644B466 /* CategoryStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 687DC44A9A52CCE1C8B2F99D /* CategoryStyle.swift */; };
 		2DA59CEB1874D00D1EF0063F /* facts.json in Resources */ = {isa = PBXBuildFile; fileRef = A5D387DF1FE5E30D086E6AF2 /* facts.json */; };
@@ -52,6 +53,7 @@
 		687DC44A9A52CCE1C8B2F99D /* CategoryStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryStyle.swift; sourceTree = "<group>"; };
 		7425748570129947BEF92C9E /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
 		8A1F3E0E6373F9E0440468A2 /* Fact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fact.swift; sourceTree = "<group>"; };
+		91DBB9BD07D52AFC8951B330 /* AppConnectManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConnectManager.swift; sourceTree = "<group>"; };
 		A5D387DF1FE5E30D086E6AF2 /* facts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = facts.json; sourceTree = "<group>"; };
 		A950A73BF26BD692DA9BB650 /* PreferenceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceModel.swift; sourceTree = "<group>"; };
 		B8CA3AD1ADC923DF5E60C668 /* BackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundView.swift; sourceTree = "<group>"; };
@@ -125,6 +127,7 @@
 			isa = PBXGroup;
 			children = (
 				337B3C3D74E5B0AE62B78906 /* AppConfigModel.swift */,
+				91DBB9BD07D52AFC8951B330 /* AppConnectManager.swift */,
 			);
 			path = AppConnect;
 			sourceTree = "<group>";
@@ -248,6 +251,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B67FB7E12DEF068E1A07EB9C /* AppConfigModel.swift in Sources */,
+				086EAA2718DF1DA93F357D13 /* AppConnectManager.swift in Sources */,
 				502E8D7033332354B06CA94B /* BackgroundView.swift in Sources */,
 				969FFF476982ABF373E63B2D /* Bundle+Decode.swift in Sources */,
 				21750D1721CA35B7D644B466 /* CategoryStyle.swift in Sources */,
