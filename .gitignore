@@ -10,3 +10,7 @@ DerivedData/
 
 # Playwright scratch
 .playwright-mcp/
+
+# Distribution artifacts
+dist/
+*.ipa
