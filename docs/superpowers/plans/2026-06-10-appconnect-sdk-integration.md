@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Integrate the Ivanti AppConnect 5.6.0.3 iOS SDK into the DidYouKnow app so it reads the EPMM-managed config value `User Name` and shows it on a launch/welcome screen before the fact feed.
+**Goal:** Integrate the Ivanti AppConnect 5.6.0.3 iOS SDK into the DidYouKnow app so it reads the EPMM-managed config value `userName` and shows it on a launch/welcome screen before the fact feed.
 
 **Architecture:** Switch the entry point from the SwiftUI `@main` lifecycle to a UIKit `main.swift` that sets AppConnect's `AppConnectUIApplication` as principal class. An `AppDelegate` starts the SDK and hosts the existing SwiftUI views via `UIHostingController`. An `AppConnectManager` (the `AppConnectDelegate`) pushes config into an `AppConfigModel`; a `RootView` shows a `WelcomeView` until the name resolves (or a timeout), then cross-fades to the existing `FeedView`.
 
@@ -170,7 +170,7 @@ import Combine
 final class AppConfigModel: ObservableObject {
     /// AppConnect/EPMM config key holding the user's name. The EPMM admin sets this key's
     /// value to the substitution variable `$FIRST_NAME$`; EPMM resolves it per user.
-    static let userNameKey = "User Name"
+    static let userNameKey = "userName"
 
     /// Resolved display name, or `nil` when no managed name is available (generic greeting).
     @Published var welcomeName: String?
@@ -590,4 +590,4 @@ git commit -m "chore: AppConnect integration verified in simulator" || echo "not
 - App builds and links against `AppConnect.xcframework` and launches under `AppConnectUIApplication` without crashing.
 - Welcome screen shows the generic greeting unmanaged, and the per-name greeting via the `-UserName` override.
 - Cross-fade to the existing `FeedView` works; the feed is otherwise unchanged.
-- Real per-user `$FIRST_NAME$` → `User Name` push is verified separately by the user on an EPMM-enrolled device (out of scope here).
+- Real per-user substitution-variable → `userName` push is verified separately by the user on an EPMM-enrolled device (out of scope here).

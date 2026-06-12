@@ -12,7 +12,7 @@ SwiftUI app so it reads **managed app configuration** pushed from **EPMM (Mobile
 surface one config value — the user's name — on a **launch/welcome screen** shown before the fact
 feed.
 
-**Demo payload:** the EPMM admin sets config key **`User Name`** (exact string, with the space) to
+**Demo payload:** the EPMM admin sets config key **`userName`** (exact, case-sensitive) to
 the substitution variable `$FIRST_NAME$`. EPMM resolves it per-user at delivery. The app reads the
 resolved string from the AppConnect config dictionary and shows **"Welcome back, `<name>`"** on the
 welcome screen; with no managed name it shows a generic **"Welcome back!"**.
@@ -86,7 +86,7 @@ etc.) are reused **unchanged**, hosted via `UIHostingController`.
   visible. Owns `AppConfigModel` and `AppConnectManager` (`FactStore` is owned by `RootView`).
 
 - **`AppConnectManager`** — `NSObject, AppConnectDelegate`. Holds a reference to `AppConfigModel`.
-  - `appConnectIsReady(_:)` → read `config["User Name"]`, set `appConfig.welcomeName`, mark resolved.
+  - `appConnectIsReady(_:)` → read `config["userName"]`, set `appConfig.welcomeName`, mark resolved.
   - `appConnect(_:configChangedTo:)` → update `appConfig.welcomeName`; call
     `appConnect.configApplied(.applied, message: "")`.
   - `appConnect(_:authStateChangedTo:withMessage:)` → call
@@ -112,7 +112,7 @@ etc.) are reused **unchanged**, hosted via `UIHostingController`.
 launch
   └─ AppDelegate: init+start AppConnect, show RootView(.welcome)
        ├─ debug override present?  → welcomeName set immediately, isResolved = true
-       └─ else wait for appConnectIsReady (≤ ~2.5 s timeout) → read "User Name"
+       └─ else wait for appConnectIsReady (≤ ~2.5 s timeout) → read "userName"
   RootView .task: await (isResolved || timeout) → hold ~1.5 s → cross-fade → .feed (FeedView)
 ```
 
@@ -152,7 +152,8 @@ get the value from EPMM.
   (no crash from the principal-class swap), the welcome screen renders, the timeout path reaches
   the feed, and the debug override renders "Welcome back, `<name>`". The existing swipe feed still
   works.
-- **EPMM (full test, owner: user):** admin sets `User Name = $FIRST_NAME$`, pushes to the enrolled
+- **EPMM (full test, owner: user):** admin sets `userName = <substitution variable>` (see §note on
+  supported variables — `$USERID$`/`$EMAIL$`/`$USER_CUSTOM1..4$`), pushes to the enrolled
   device; the app shows the real first name and updates live via `configChangedTo:`.
 
 ## 6. Out of scope

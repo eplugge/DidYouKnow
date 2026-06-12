@@ -4,9 +4,11 @@ import Combine
 /// Holds the managed app-configuration value(s) the UI cares about. Updated by
 /// `AppConnectManager` from the AppConnect SDK, or by a local debug override.
 final class AppConfigModel: ObservableObject {
-    /// AppConnect/EPMM config key holding the user's name. The EPMM admin sets this key's
-    /// value to the substitution variable `$FIRST_NAME$`; EPMM resolves it per user.
-    static let userNameKey = "User Name"
+    /// AppConnect/EPMM config key holding the user's name. The EPMM admin enters this exact
+    /// key in the app's AppConnect App Configuration and sets its value to a supported
+    /// substitution variable (e.g. `$USERID$`). camelCase, no spaces — matches the SDK's own
+    /// key examples (`userid`, `appURL`) and avoids admin typos from the space.
+    static let userNameKey = "userName"
 
     /// Resolved display name, or `nil` when no managed name is available (generic greeting).
     @Published var welcomeName: String?
