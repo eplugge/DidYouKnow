@@ -6,6 +6,11 @@ struct WelcomeView: View {
     /// Resolved managed name, or `nil` for the generic greeting.
     let name: String?
 
+    /// Whether to reveal the greeting yet. Stays `false` while AppConnect is still
+    /// initializing (including the Mobile@Work auth flip), so the real name is never
+    /// preceded by a generic "Welcome back!" flash. Until then we show branding + a spinner.
+    let showGreeting: Bool
+
     /// App default accent (the "Space" category color), so the welcome matches the feed's palette.
     private let accent = Color(hex: 0x6D5EFC)
 
@@ -23,15 +28,24 @@ struct WelcomeView: View {
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(.secondary)
 
-                Text(greeting)
-                    .font(.system(size: 30, weight: .heavy))
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.primary)
-                    .padding(.top, 8)
-                    .id(greeting) // re-triggers the transition when the name resolves
-                    .transition(.opacity)
+                if showGreeting {
+                    Text(greeting)
+                        .font(.system(size: 30, weight: .heavy))
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.primary)
+                        .padding(.top, 8)
+                        .id(greeting)
+                        .transition(.opacity)
+                } else {
+                    ProgressView()
+                        .controlSize(.large)
+                        .tint(accent)
+                        .padding(.top, 12)
+                        .transition(.opacity)
+                }
             }
             .padding(.horizontal, 32)
+            .animation(.easeInOut(duration: 0.35), value: showGreeting)
             .animation(.easeInOut(duration: 0.35), value: greeting)
         }
     }
@@ -42,5 +56,6 @@ struct WelcomeView: View {
     }
 }
 
-#Preview("Named") { WelcomeView(name: "Eelco") }
-#Preview("Generic") { WelcomeView(name: nil) }
+#Preview("Resolving") { WelcomeView(name: nil, showGreeting: false) }
+#Preview("Named") { WelcomeView(name: "Eelco", showGreeting: true) }
+#Preview("Generic") { WelcomeView(name: nil, showGreeting: true) }
